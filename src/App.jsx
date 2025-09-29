@@ -1,24 +1,16 @@
-import { useState } from "react";
 import "./App.css";
+import Book from "./Book";
 
+const myBooks = ["Sach hay", "Sach giao khoa", "Sach truyen tranh"];
 function App() {
-  const currentHour = new Date().getHours();
-  const [hello, setHello] = useState("Chao ban");
-
-  function updateHello() {
-    if (currentHour >= 5 && currentHour <= 12) {
-      setHello("Chao buoi sang");
-    } else if (currentHour > 12 && currentHour <= 18) {
-      setHello("Chao buoi trua");
-    } else if (currentHour > 18) {
-      setHello("Chao buoi toi");
-    }
-  }
-
   return (
     <>
-      <h1>{hello}</h1>
-      <button onClick={updateHello}>Cap nhat loi chao</button>
+      <h1>Danh sach Sach yeu thich</h1>
+      <ul>
+        {myBooks.map((book, index) => (
+          <Book key={index} title={book} />
+        ))} 
+      </ul>
     </>
   );
 }
